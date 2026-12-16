@@ -6,6 +6,7 @@ import { productImgSrc, imgTag, logoStamp } from "../utils/images.js";
 
 let cartNoticeTimer;
 
+/** Hiển thị thông báo kết quả thêm sản phẩm vào giỏ. */
 export function showCartNotice(result){
   let notice = document.getElementById("cart-notice");
   if(!notice){
@@ -35,15 +36,18 @@ export function showCartNotice(result){
   document.addEventListener("keydown", handleCartNoticeKeydown);
 }
 
+/** Đóng thông báo giỏ hàng. */
 function closeCartNotice(){
   document.getElementById("cart-notice")?.classList.remove("is-visible");
   document.removeEventListener("keydown", handleCartNoticeKeydown);
 }
 
+/** Xử lý phím tắt đóng thông báo giỏ hàng. */
 function handleCartNoticeKeydown(event){
   if(event.key === "Escape") closeCartNotice();
 }
 
+/** Tạo HTML thẻ sản phẩm. */
 export function productCardHtml(product, farm, basePath = "", options = {}){
   const season = seasonLabel(product.seasonStatus);
   const standardsHtml = (product.standards || [])

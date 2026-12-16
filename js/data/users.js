@@ -17,7 +17,7 @@ export const SEED_USERS = [
   },
   {
     id: 3, type: "farm", farmId: 3,
-    name: "HTX Nông nghiệp Hữu cơ Đà Lạt", email: "htx.dalat@demo.vn", password: "123456",
+    name: "HTX Nông nghiệp Hữu cơ Đà Lạt", email: "khachhang@demo.vn", password: "123456",
     phone: "0263 xxx xxx", address: "Phường 7, TP. Đà Lạt, tỉnh Lâm Đồng",
     description: "Chuyên rau củ hữu cơ trồng trong nhà kính, đạt chứng nhận hữu cơ và OCOP 4 sao.",
   },

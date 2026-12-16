@@ -3,6 +3,7 @@
 
 import { farmImgSrc, imgTag, logoMarkSrc } from "../utils/images.js";
 
+/** Tạo HTML thẻ nhà vườn. */
 export function farmCardHtml(farm, productCount, basePath = ""){
   const standardsHtml = (farm.standards || [])
     .map(s => `<span class="badge badge-standard">${s}</span>`)

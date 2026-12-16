@@ -1,5 +1,6 @@
 import { getVouchers, saveVouchers } from "./storage.js";
 
+/** Kiểm tra điều kiện áp dụng mã giảm giá cho giỏ hàng. */
 export function validateVoucher(code, cart, { now = new Date(), shippingFee = 0 } = {}){
   const voucher = getVouchers().find(v => v.code.toUpperCase() === String(code).trim().toUpperCase());
   if(!voucher) return {ok:false,message:"Mã giảm giá không tồn tại."};

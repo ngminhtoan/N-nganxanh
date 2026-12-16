@@ -1,6 +1,7 @@
 // js/utils/format.js
 // Định dạng giá tiền, ngày tháng, nhãn trạng thái mùa vụ / đơn hàng.
 
+/** Định dạng số tiền theo đơn vị đồng Việt Nam. */
 export function formatVND(n){
   return Number(n).toLocaleString("vi-VN") + "đ";
 }
@@ -31,6 +32,7 @@ export function formatPriceShort(product, farm){
   return formatVND(product.price);
 }
 
+/** Định dạng ngày theo quy ước Việt Nam. */
 export function formatDate(dateStr){
   if(!dateStr) return "—";
   const d = new Date(dateStr);
@@ -45,6 +47,7 @@ export const SEASON_LABELS = {
   "pre-order": { text: "Đặt trước", badgeClass: "badge-season-preorder" },
 };
 
+/** Lấy nhãn hiển thị cho trạng thái mùa vụ. */
 export function seasonLabel(status){
   return SEASON_LABELS[status] || { text: status, badgeClass: "badge-season-out" };
 }
@@ -57,6 +60,7 @@ export const ORDER_STATUS_LABELS = {
   cancelled: { text: "Đã hủy", badgeClass: "badge-order-cancelled" },
 };
 
+/** Lấy nhãn hiển thị cho trạng thái đơn hàng. */
 export function orderStatusLabel(status){
   return ORDER_STATUS_LABELS[status] || { text: status, badgeClass: "badge-order-pending" };
 }

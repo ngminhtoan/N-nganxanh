@@ -40,6 +40,7 @@ if(user){
     }
   }
 
+  /** Đưa dữ liệu sản phẩm vào biểu mẫu. */
   function fillForm(p){
     document.getElementById("pf-name").value = p.name;
     document.getElementById("pf-category").value = p.category;
@@ -58,6 +59,13 @@ if(user){
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+
+    // The add form is a UI-only demo: acknowledge the click without persisting
+    // a product, changing the list, or navigating away.
+    if(!isEdit){
+      alert("Đây là giao diện minh họa; sản phẩm chưa được thêm vào hệ thống.");
+      return;
+    }
 
     const name = document.getElementById("pf-name").value.trim();
     const price = Number(document.getElementById("pf-price").value);
@@ -88,18 +96,11 @@ if(user){
     };
 
     const all = getProducts();
-    if(isEdit){
-      const idx = all.findIndex(p => p.id === editId);
-      all[idx] = { ...all[idx], ...productData };
-    }else{
-      const newId = all.length ? Math.max(...all.map(p => p.id)) + 1 : 1;
-      all.push({ id: newId, ...productData });
-    }
+    const idx = all.findIndex(p => p.id === editId);
+    all[idx] = { ...all[idx], ...productData };
     saveProducts(all);
 
-    alert(isEdit
-      ? "Đã gửi thay đổi để quản trị viên duyệt. Sản phẩm sẽ hiển thị lại sau khi được duyệt."
-      : "Đã gửi sản phẩm để quản trị viên duyệt. Sản phẩm sẽ xuất hiện trên sàn sau khi được duyệt.");
+    alert("Đã lưu thay đổi sản phẩm.");
     window.location.href = "san-pham.html";
   });
 }

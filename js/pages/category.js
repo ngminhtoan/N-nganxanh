@@ -44,13 +44,14 @@ if(category){
   intro.innerHTML = `<h1 class="cat-title">${heading}</h1>`;
 }
 
+/** Dựng lại danh sách và giao diện theo dữ liệu hiện tại. */
 function render(){
   const list = sortProducts(
     filterProducts(products, farms, { category: category ? category.key : null, seasonStatus: season }),
     sortSelect.value
   );
   if(list.length === 0){
-    grid.innerHTML = `<div class="state-box" style="grid-column:1/-1;"><div class="glyph">🌾</div><p>Chưa có sản phẩm trong mục này.</p><a href="cua-hang.html" class="btn btn-outline">Về trang Sản phẩm</a></div>`;
+    grid.innerHTML = `<div class="state-box" style="grid-column:1/-1;"><div class="glyph"></div><p>Chưa có sản phẩm trong mục này.</p><a href="cua-hang.html" class="btn btn-outline">Về trang Sản phẩm</a></div>`;
     return;
   }
   grid.innerHTML = list.map(p => shopCardHtml(p, farms.find(f => f.id === p.farmId))).join("");

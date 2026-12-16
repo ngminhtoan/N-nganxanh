@@ -41,7 +41,12 @@
     </div>
     <div class="field">
       <label for="login-password">Mật khẩu</label>
-      <input type="password" id="login-password" placeholder="Tối thiểu 6 ký tự">
+      <div class="password-input-wrap">
+        <input type="password" id="login-password" placeholder="Tối thiểu 6 ký tự" autocomplete="current-password">
+        <button type="button" class="password-visibility-toggle" aria-label="Hiện mật khẩu" aria-pressed="false" aria-controls="login-password">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
       <div class="field-error"></div>
     </div>
     <button type="submit" class="btn btn-block">Đăng nhập</button>

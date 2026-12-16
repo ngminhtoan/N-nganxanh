@@ -17,6 +17,7 @@ const body = document.getElementById("cart-body");
 const SELECTION_KEY = "nsv_checkout_product_ids";
 const checkoutLink = document.getElementById("checkout-selected");
 
+/** Lấy danh sách mã sản phẩm được chọn trong giỏ. */
 function selectedIds(cart){
   let ids;
   try{ ids = JSON.parse(sessionStorage.getItem(SELECTION_KEY)); }catch{ ids = null; }
@@ -28,6 +29,7 @@ function selectedIds(cart){
   return ids;
 }
 
+/** Dựng lại danh sách và giao diện theo dữ liệu hiện tại. */
 function render(){
   const cart = getCartWithProducts();
 
@@ -115,5 +117,9 @@ function render(){
     render();
   }));
 }
+
+window.addEventListener("storage", (event) => {
+  if(event.key === "nsv_cart") render();
+});
 
 render();

@@ -19,6 +19,7 @@ export const farmImgSrc = (f, basePath = "") => `${basePath}${f.image || `img/fa
 export const categoryImgSrc = (key, basePath = "") =>
   `${basePath}img/categories/${slugify(key)}.${["Trái cây", "Rau củ", "Gạo", "Cà phê", "Trà", "Nông sản khô", "Đặc sản vùng miền"].includes(key) ? "png" : "svg"}`;
 
+/** Tạo thẻ ảnh có lớp CSS và văn bản thay thế. */
 export function imgTag(src, alt, cls = "img-fill"){
   return `<img class="${cls}" src="${src}" alt="${String(alt).replace(/"/g, "&quot;")}" loading="lazy" onerror="this.remove()">`;
 }

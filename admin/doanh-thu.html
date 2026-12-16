@@ -21,10 +21,8 @@
       <a href="index.html">Bảng điều khiển</a>
       <a href="san-pham.html">Sản phẩm</a>
       <a href="don-hang.html">Đơn hàng</a>
-      <a href="khieu-nai.html">Khiếu nại</a>
       <a href="doanh-thu.html" class="active">Doanh thu</a>
-      <a href="thong-tin-htx.html">Thông tin HTX</a>
-    </nav>
+      <a href="thong-tin-htx.html">Thông tin HTX</a></nav>
     <a href="../san-pham.html" class="back-link">← Xem cửa hàng</a>
   </aside>
 
@@ -35,9 +33,9 @@
     </div>
 
     <div class="stat-grid">
-      <div class="stat-card accent"><div class="label">Tổng doanh thu đã bán</div><div class="value" id="rv-gross-revenue">0đ</div></div>
-      <div class="stat-card"><div class="label">Số đơn đã hoàn thành</div><div class="value" id="rv-order-count">0</div></div>
-      <div class="stat-card"><div class="label">Số sản phẩm đã bán chạy</div><div class="value" id="rv-product-sold-count">0</div></div>
+      <div class="stat-card accent"><div class="label">Tổng doanh thu đã bán</div><div class="value" id="rv-gross-revenue">255.000đ</div></div>
+      <div class="stat-card"><div class="label">Số đơn đã hoàn thành</div><div class="value" id="rv-order-count">2</div></div>
+      <div class="stat-card"><div class="label">Số sản phẩm đã bán chạy</div><div class="value" id="rv-product-sold-count">1</div></div>
     </div>
 
     <div class="admin-panel">
@@ -52,12 +50,12 @@
       <div class="admin-panel revenue-tax-panel">
         <h3>Doanh thu sản phẩm đã bán sau thuế</h3>
         <p class="revenue-help">
-          Hệ thống tự động áp dụng thuế suất cố định 10%. Nhấn "Lưu doanh thu" để chốt và ghi lại vào cơ sở dữ liệu (localStorage).
+          Giao diện minh họa doanh thu sản phẩm đã bán và mức thuế tham khảo.
         </p>
-        <form id="rv-save-form">
+        <div>
           <div class="summary-card" id="rv-net-preview"></div>
-          <button type="submit" class="btn btn-block">Lưu doanh thu sau thuế</button>
-        </form>
+          <button type="button" class="btn btn-block" id="rv-save-button">Lưu doanh thu sau thuế</button>
+        </div>
       </div>
 
       <section class="admin-panel revenue-stats-panel" aria-labelledby="rv-stats-title">
@@ -68,7 +66,9 @@
           </div>
           <div class="revenue-period-filters">
             <label for="rv-filter-year">Năm</label>
-            <select id="rv-filter-year" aria-label="Chọn năm thống kê"></select>
+            <select id="rv-filter-year" aria-label="Chọn năm thống kê">
+              <option>2026</option><option>2025</option><option>2024</option>
+            </select>
             <label for="rv-filter-month">Tháng</label>
             <select id="rv-filter-month" aria-label="Chọn tháng thống kê">
               <option value="all">Cả năm</option>
@@ -81,14 +81,27 @@
             </select>
           </div>
         </div>
-        <p class="revenue-period-caption" id="rv-period-caption"></p>
+        <p class="revenue-period-caption" id="rv-period-caption">Cả năm 2026</p>
         <div class="revenue-period-stats">
-          <div class="revenue-period-stat revenue-period-stat-primary"><span>Doanh thu gộp</span><strong id="rv-period-gross">0đ</strong></div>
-          <div class="revenue-period-stat"><span>Đơn hoàn thành</span><strong id="rv-period-orders">0</strong></div>
-          <div class="revenue-period-stat"><span>Sản phẩm đã bán</span><strong id="rv-period-products">0</strong></div>
+          <div class="revenue-period-stat revenue-period-stat-primary"><span>Doanh thu gộp</span><strong id="rv-period-gross">255.000đ</strong></div>
+          <div class="revenue-period-stat"><span>Đơn hoàn thành</span><strong id="rv-period-orders">2</strong></div>
+          <div class="revenue-period-stat"><span>Sản phẩm đã bán</span><strong id="rv-period-products">3</strong></div>
         </div>
         <div class="revenue-chart-heading"><strong>Doanh thu theo tháng</strong><span>Đơn hoàn thành</span></div>
-        <div class="revenue-month-chart" id="rv-month-chart" role="img" aria-label="Biểu đồ doanh thu từng tháng"></div>
+        <div class="revenue-month-chart" role="img" aria-label="Biểu đồ minh họa doanh thu theo tháng">
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T1</span></div>
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T2</span></div>
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T3</span></div>
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T4</span></div>
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T5</span></div>
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T6</span></div>
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T7</span></div>
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T8</span></div>
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T9</span></div>
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T10</span></div>
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T11</span></div>
+          <div class="revenue-month"><div class="revenue-month-value">—</div><div class="revenue-month-track"></div><span class="revenue-month-label">T12</span></div>
+        </div>
       </section>
     </div>
 

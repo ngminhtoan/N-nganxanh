@@ -4,10 +4,12 @@
 
 import { KEYS, getItem, setItem, getProducts, isProductApproved } from "./storage.js";
 
+/** Lấy các dòng sản phẩm trong giỏ hàng. */
 export function getCart(){
   return getItem(KEYS.CART, []);
 }
 
+/** Lưu giỏ hàng và cập nhật bộ đếm trên biểu tượng giỏ. */
 function saveCart(cart){
   setItem(KEYS.CART, cart);
   refreshCartBadge();
@@ -37,6 +39,7 @@ export function addToCart(productId, quantity = 1){
   return { ok: true, message: "Đã thêm vào giỏ hàng.", capped: nextQty < currentQty + quantity };
 }
 
+/** Cập nhật số lượng sản phẩm trong giỏ theo tồn kho. */
 export function updateCartQuantity(productId, quantity){
   const product = getProducts().find(p => p.id === Number(productId));
   const cart = getCart();
@@ -48,16 +51,19 @@ export function updateCartQuantity(productId, quantity){
   saveCart(cart);
 }
 
+/** Xóa một sản phẩm khỏi giỏ hàng. */
 export function removeFromCart(productId){
   const cart = getCart().filter(i => i.productId !== Number(productId));
   saveCart(cart);
 }
 
+/** Xóa nhiều sản phẩm khỏi giỏ hàng. */
 export function removeCartItems(productIds){
   const ids = new Set(productIds.map(Number));
   saveCart(getCart().filter(item => !ids.has(Number(item.productId))));
 }
 
+/** Xóa toàn bộ sản phẩm khỏi giỏ hàng. */
 export function clearCart(){
   saveCart([]);
 }
@@ -70,10 +76,12 @@ export function getCartWithProducts(){
     .filter(i => i.product && isProductApproved(i.product));
 }
 
+/** Đếm tổng số lượng sản phẩm trong giỏ. */
 export function cartCount(){
   return getCartWithProducts().reduce((sum, i) => sum + i.quantity, 0);
 }
 
+/** Tính tổng tiền giỏ hàng. */
 export function cartTotal(){
   return getCartWithProducts().reduce((sum, i) => sum + i.product.price * i.quantity, 0);
 }

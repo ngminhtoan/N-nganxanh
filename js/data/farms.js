@@ -124,6 +124,7 @@ export const FARMS = [
   },
 ];
 
+/** Tìm nhà vườn theo mã. */
 export function getFarmById(id){
   return FARMS.find(f => f.id === Number(id));
 }

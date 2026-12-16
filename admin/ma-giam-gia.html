@@ -7,8 +7,7 @@
 </head>
 <body class="admin-body"><div class="admin-shell">
   <aside class="admin-sidebar"><div class="logo"><img class="logo-img" src="../img/logo-nong-san-xanh.png" alt="Logo Nông Sản Xanh"> Nông Sản Xanh</div><nav>
-    <a href="index.html">Bảng điều khiển</a><a href="san-pham.html">Sản phẩm</a><a href="ma-giam-gia.html" class="active">Mã giảm giá</a><a href="don-hang.html">Đơn hàng</a><a href="khieu-nai.html">Khiếu nại</a><a href="doanh-thu.html">Doanh thu</a><a href="thong-tin-htx.html">Thông tin HTX</a>
-  </nav><a href="../san-pham.html" class="back-link">← Xem cửa hàng</a></aside>
+    <a href="index.html">Bảng điều khiển</a><a href="san-pham.html">Sản phẩm</a><a href="ma-giam-gia.html" class="active">Mã giảm giá</a><a href="don-hang.html">Đơn hàng</a><a href="doanh-thu.html">Doanh thu</a><a href="thong-tin-htx.html">Thông tin HTX</a></nav><a href="../san-pham.html" class="back-link">← Xem cửa hàng</a></aside>
   <main class="admin-main"><div class="admin-topbar"><h1>Mã giảm giá</h1><div class="admin-user-chip">Xin chào, <strong id="admin-user-name"></strong> · <button type="button" id="admin-logout" class="admin-logout-button">Đăng xuất</button></div></div>
     <section class="admin-panel"><h3>Tạo mã giảm giá cho sản phẩm của gian hàng</h3><p class="voucher-admin-intro">Mã này chỉ áp dụng cho sản phẩm của nhà vườn/HTX đang đăng nhập.</p>
       <form id="voucher-form"><div class="admin-form-grid">
@@ -24,5 +23,5 @@
         <div class="field"><label for="voucher-end">Kết thúc</label><input id="voucher-end" name="endAt" type="datetime-local" required></div>
       </div><p id="voucher-form-message" class="voucher-form-message" role="status" aria-live="polite"></p><button class="btn" type="submit">Tạo mã giảm giá</button></form>
     </section>
-    <section class="admin-panel"><h3>Mã do gian hàng phát hành</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Mã / chương trình</th><th>Ưu đãi</th><th>Điều kiện</th><th>Thời hạn</th><th>Lượt dùng</th><th></th></tr></thead><tbody id="farm-vouchers-body"></tbody></table></div></section>
+    <section class="admin-panel"><h3>Mã giảm giá mẫu</h3><p class="voucher-admin-intro">Thông tin minh họa được lấy từ biểu mẫu vừa nhập, không phát hành hoặc lưu mã.</p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Mã / chương trình</th><th>Ưu đãi</th><th>Điều kiện</th><th>Thời hạn</th><th>Lượt dùng</th></tr></thead><tbody id="farm-vouchers-body"><tr><td colspan="5">Điền biểu mẫu rồi bấm “Tạo mã giảm giá” để xem mã mẫu.</td></tr></tbody></table></div></section>
   </main></div><script type="module" src="../js/admin/vouchers.js"></script></body></html>

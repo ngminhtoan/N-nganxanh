@@ -22,6 +22,7 @@ if(user){
     return `<span class="product-review-status is-approved">Đã duyệt</span>`;
   };
 
+  /** Dựng lại danh sách và giao diện theo dữ liệu hiện tại. */
   function render(query = ""){
     let products = getProducts().filter(p => p.farmId === user.farmId);
     if(query.trim()){

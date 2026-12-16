@@ -27,6 +27,7 @@ if(!product){
   renderDetail(product);
 }
 
+/** Dựng nội dung chi tiết sản phẩm. */
 function renderDetail(p){
   const farm = farms.find(f => f.id === p.farmId);
   const sku = "NSV" + String(p.id).padStart(5, "0");

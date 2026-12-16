@@ -24,7 +24,7 @@ export function filterProducts(products, farms, filters = {}){
     return true;
   });
 }
-
+// loc san pham 
 export function sortProducts(products, sortKey){
   const list = [...products];
   switch(sortKey){

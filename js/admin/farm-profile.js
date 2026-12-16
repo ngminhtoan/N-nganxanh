@@ -1,9 +1,7 @@
-// js/admin/farm-profile.js
-import { initStorage, getFarms, saveFarms, getUsers, saveUsers } from "../utils/storage.js";
-import { requireFarmLogin, logout, getCurrentUser } from "../utils/auth.js";
-import { KEYS, setItem } from "../utils/storage.js";
+// Hồ sơ nhà vườn/HTX hiển thị dữ liệu hiện có; nút lưu chỉ giữ giao diện.
+import { getFarms } from "../utils/storage.js";
+import { requireFarmLogin, logout } from "../utils/auth.js";
 
-initStorage();
 const user = requireFarmLogin("../dang-nhap.html?role=farm");
 
 if(user){
@@ -13,47 +11,16 @@ if(user){
     window.location.href = "../dang-nhap.html?role=farm";
   });
 
-  const farm = getFarms().find(f => Number(f.id) === Number(user.farmId));
-  const form = document.getElementById("farm-profile-form");
-
-  if(!farm){
-    alert("Không tìm thấy hồ sơ nhà vườn/HTX được liên kết với tài khoản này.");
-    window.location.href = "../dang-nhap.html?role=farm";
-  } else {
-
-  document.getElementById("fp-name").value = farm.name;
-  document.getElementById("fp-type").value = farm.type;
-  document.getElementById("fp-province").value = farm.province || "";
-  document.getElementById("fp-address").value = farm.address || "";
-  document.getElementById("fp-phone").value = farm.phone || "";
-  document.getElementById("fp-description").value = farm.description || "";
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    farm.name = document.getElementById("fp-name").value.trim();
-    farm.type = document.getElementById("fp-type").value;
-    farm.province = document.getElementById("fp-province").value.trim();
-    farm.address = document.getElementById("fp-address").value.trim();
-    farm.phone = document.getElementById("fp-phone").value.trim();
-    farm.taxRate = 10;
-    farm.description = document.getElementById("fp-description").value.trim();
-
-    // Lưu toàn bộ thông tin (bao gồm SĐT) vào cơ sở dữ liệu mô phỏng (localStorage)
-    const farms = getFarms().map(f => f.id === farm.id ? farm : f);
-    saveFarms(farms);
-
-    // Đồng bộ lại tên/địa chỉ/điện thoại trên tài khoản đăng nhập của nhà vườn
-    const users = getUsers().map(u => u.id === user.id
-      ? { ...u, name: farm.name, address: farm.address, phone: farm.phone, description: farm.description }
-      : u);
-    saveUsers(users);
-
-    const updatedCurrent = getCurrentUser();
-    setItem(KEYS.CURRENT_USER, { ...updatedCurrent, name: farm.name, address: farm.address, phone: farm.phone });
-
-    document.getElementById("admin-user-name").textContent = farm.name;
-    alert("Đã cập nhật thông tin nhà vườn/HTX.");
-  });
+  const farm = getFarms().find(item => Number(item.id) === Number(user.farmId));
+  if(farm){
+    document.getElementById("fp-name").value = farm.name || "";
+    document.getElementById("fp-type").value = farm.type || "";
+    document.getElementById("fp-province").value = farm.province || "";
+    document.getElementById("fp-address").value = farm.address || "";
+    document.getElementById("fp-phone").value = farm.phone || "";
+    document.getElementById("fp-description").value = farm.description || "";
   }
+  document.getElementById("farm-profile-form").addEventListener("submit", event => {
+    event.preventDefault();
+  });
 }

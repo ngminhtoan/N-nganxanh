@@ -3,6 +3,7 @@
 // phần tử trong HTML, gọi initScrollReveal() một lần ở cuối trang.
 // Các phần tử con trong một khối có [data-stagger] sẽ xuất hiện lần lượt cách nhau 90ms.
 
+/** Khởi tạo hiệu ứng hiện phần tử khi cuộn đến. */
 export function initScrollReveal(selector = ".reveal"){
   const elements = document.querySelectorAll(selector);
   if(elements.length === 0) return;

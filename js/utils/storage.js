@@ -21,6 +21,7 @@ export const KEYS = {
   VOUCHERS: "nsv_vouchers",
 };
 
+/** Đọc dữ liệu đã lưu trong localStorage. */
 export function getItem(key, fallback){
   try{
     const raw = localStorage.getItem(key);
@@ -30,10 +31,12 @@ export function getItem(key, fallback){
   }
 }
 
+/** Lưu dữ liệu vào localStorage. */
 export function setItem(key, value){
   localStorage.setItem(key, JSON.stringify(value));
 }
 
+/** Xóa dữ liệu khỏi localStorage. */
 export function removeItem(key){
   localStorage.removeItem(key);
 }
@@ -81,36 +84,46 @@ export function initStorage(){
   }
   if(localStorage.getItem(KEYS.ORDERS) === null) setItem(KEYS.ORDERS, SEED_ORDERS);
   if(localStorage.getItem(KEYS.CART) === null) setItem(KEYS.CART, []);
-  if(localStorage.getItem(KEYS.REVENUE) === null) setItem(KEYS.REVENUE, []);
   if(localStorage.getItem(KEYS.LEADS) === null) setItem(KEYS.LEADS, []);
   if(localStorage.getItem(KEYS.VOUCHERS) === null) setItem(KEYS.VOUCHERS, VOUCHERS);
 }
 
+/** Lấy danh sách sản phẩm đã lưu. */
 export function getProducts(){ return getItem(KEYS.PRODUCTS, []); }
 /** Sản phẩm cũ chưa có trạng thái được xem là đã duyệt để tương thích với catalog hiện hữu. */
 export function isProductApproved(product){
   return !product?.approvalStatus || product.approvalStatus === "approved";
 }
+/** Lấy các sản phẩm được phép hiển thị công khai. */
 export function getPublicProducts(){
   return getProducts().filter(isProductApproved);
 }
+/** Lưu danh sách sản phẩm. */
 export function saveProducts(list){ setItem(KEYS.PRODUCTS, list); }
 
+/** Lấy danh sách nhà vườn đã lưu. */
 export function getFarms(){ return getItem(KEYS.FARMS, []); }
+/** Lưu danh sách nhà vườn. */
 export function saveFarms(list){ setItem(KEYS.FARMS, list); }
 
+/** Lấy danh sách tài khoản đã lưu. */
 export function getUsers(){ return getItem(KEYS.USERS, []); }
+/** Lưu danh sách tài khoản. */
 export function saveUsers(list){ setItem(KEYS.USERS, list); }
 
+/** Lấy danh sách đơn hàng đã lưu. */
 export function getOrders(){ return getItem(KEYS.ORDERS, []); }
+/** Lưu danh sách đơn hàng. */
 export function saveOrders(list){ setItem(KEYS.ORDERS, list); }
+/** Lấy danh sách mã giảm giá đã lưu. */
 export function getVouchers(){ return getItem(KEYS.VOUCHERS, VOUCHERS); }
+/** Lưu danh sách mã giảm giá. */
 export function saveVouchers(list){ setItem(KEYS.VOUCHERS, list); }
 
-/** Lịch sử các lần nhà vườn/HTX "chốt" doanh thu (đã lưu thuế suất + doanh thu sau thuế). */
+/** Đọc các bản ghi chốt doanh thu cũ để hiển thị lịch sử chỉ đọc. */
 export function getRevenueRecords(){ return getItem(KEYS.REVENUE, []); }
-export function saveRevenueRecords(list){ setItem(KEYS.REVENUE, list); }
 
 /** Thông tin liên hệ khách hàng để lại ở trang chủ (form "Nhận tư vấn / báo giá"). */
 export function getLeads(){ return getItem(KEYS.LEADS, []); }
+/** Lưu thông tin liên hệ khách hàng. */
 export function saveLeads(list){ setItem(KEYS.LEADS, list); }

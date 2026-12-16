@@ -40,6 +40,7 @@ document.getElementById("clear-search").addEventListener("click", () => {
   document.getElementById("search-empty").style.display = "none";
 });
 
+/** Tìm và hiển thị sản phẩm theo từ khóa. */
 function runSearch(q){
   if(!q){
     grid.innerHTML = "";

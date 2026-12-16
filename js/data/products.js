@@ -195,6 +195,7 @@ export const CATEGORIES = [
     ] },
 ];
 
+/** Tìm sản phẩm theo mã. */
 export function getProductById(id){
   return PRODUCTS.find(p => p.id === Number(id));
 }

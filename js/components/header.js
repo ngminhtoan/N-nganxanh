@@ -15,6 +15,7 @@ const NAV_ITEMS = [
   { key: "products", href: "san-pham.html", label: "Cửa hàng" },
 ];
 
+/** Tạo phần đầu trang và thanh điều hướng. */
 export function renderHeader(activeKey = "", basePath = ""){
   const root = document.getElementById("site-header");
   if(!root) return;
@@ -89,6 +90,7 @@ export function renderHeader(activeKey = "", basePath = ""){
   refreshCartBadge();
 }
 
+/** Gắn chức năng tải ảnh đại diện cho người dùng. */
 function bindAvatarUpload(user){
   const trigger = document.getElementById("header-avatar-edit");
   const input = document.getElementById("header-avatar-file");
@@ -134,6 +136,7 @@ function bindAvatarUpload(user){
   });
 }
 
+/** Đọc và nén ảnh đại diện. */
 function compressAvatar(file){
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

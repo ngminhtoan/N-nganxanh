@@ -77,6 +77,7 @@ modalCategorySelect.innerHTML = `<option value="">-- Chọn dòng sản phẩm -
   CATEGORIES.map(c => `<option value="${c.key}">${c.key}</option>`).join("") +
   `<option value="Khác">Khác</option>`;
 
+/** Mở biểu mẫu liên hệ theo chế độ. */
 function openLeadModal(mode = "quote"){
   currentLeadMode = mode === "contact" ? "contact" : "quote";
   const isContact = currentLeadMode === "contact";
@@ -90,6 +91,7 @@ function openLeadModal(mode = "quote"){
   leadModalOverlay.classList.add("is-open");
   document.body.style.overflow = "hidden";
 }
+/** Đóng biểu mẫu liên hệ. */
 function closeLeadModal(){
   leadModalOverlay.classList.remove("is-open");
   document.body.style.overflow = "";

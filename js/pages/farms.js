@@ -13,9 +13,10 @@ let farms = getFarms();
 const grid = document.getElementById("farm-grid-full");
 const typeFilter = document.getElementById("farm-type-filter");
 
+/** Dựng lại danh sách và giao diện theo dữ liệu hiện tại. */
 function render(list){
   if(list.length === 0){
-    grid.innerHTML = `<div class="state-box" style="grid-column:1/-1;"><div class="glyph">🌱</div><p>Chưa có nhà vườn nào.</p></div>`;
+    grid.innerHTML = `<div class="state-box" style="grid-column:1/-1;"><div class="glyph"></div><p>Chưa có nhà vườn nào.</p></div>`;
     return;
   }
   grid.innerHTML = list.map(f => {

@@ -23,6 +23,7 @@ const filterMobileToggle = document.getElementById("filter-mobile-toggle");
 const filterMobileContent = document.getElementById("filter-mobile-content");
 const filterMobileMedia = window.matchMedia("(max-width: 1100px)");
 
+/** Dựng danh sách mã giảm giá còn hiệu lực. */
 function renderVouchers(){
   const box=document.getElementById("catalog-voucher-list");
   const now=new Date();
@@ -44,6 +45,7 @@ document.getElementById("catalog-voucher-list").addEventListener("click",async e
   window.setTimeout(()=>{button.textContent="Sao chép mã";},1800);
 });
 
+/** Đồng bộ trạng thái bộ lọc trên giao diện di động. */
 function syncMobileFilterMenu(){
   const isSmallScreen = filterMobileMedia.matches;
   filterMobileContent.hidden = isSmallScreen;
@@ -76,6 +78,7 @@ document.getElementById("filter-season").innerHTML = radioGroup("season", "all",
   { value: "out-of-season", label: "Đã hết mùa" },
 ]);
 
+/** Tạo nhóm nút lựa chọn cho bộ lọc. */
 function radioGroup(name, defaultValue, defaultLabel, options){
   const all = [{ value: defaultValue, label: defaultLabel }, ...options];
   return all.map(o => `
@@ -102,6 +105,7 @@ function readFilters(){
   };
 }
 
+/** Áp dụng điều kiện lọc và cập nhật danh sách. */
 function applyAndRender(){
   const filters = readFilters();
   let list = filterProducts(products, farms, filters);

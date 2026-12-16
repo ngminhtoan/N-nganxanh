@@ -40,12 +40,15 @@ function initValues(){
   let dragging = false, startX = 0, dx = 0;
 
   const place = (px = 0) => { track.style.transform = `translateX(calc(${-index * 100}% + ${px}px))`; };
+  /** Chuyển băng chuyền hành trình đến mục được chỉ định. */
   function goTo(i){
     index = (i + total) % total;
     place(0);
     dots.forEach((d, di) => d.classList.toggle("is-active", di === index));
   }
+  /** Dừng bộ hẹn giờ tự động chuyển mục hành trình. */
   function stopAuto(){ if(timer){ clearInterval(timer); timer = null; } }
+  /** Bắt đầu tự động chuyển mục hành trình. */
   function startAuto(){
     stopAuto();
     if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -69,6 +72,7 @@ function initValues(){
     dx = e.clientX - startX;
     place(dx);
   });
+  /** Kết thúc thao tác kéo và xác định mục hành trình cần hiển thị. */
   function endDrag(){
     if(!dragging) return;
     dragging = false;

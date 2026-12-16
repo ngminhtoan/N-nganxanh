@@ -202,23 +202,6 @@ body.account-page{ min-height:100vh; background:linear-gradient(135deg,#eaf3e4 0
 .account-history-link{ display:inline-flex; gap:10px; align-items:center; margin-top:18px; border-radius:7px; }
 .account-content #recent-orders>p{ padding:10px 0 4px; color:#68796b; font-size:.9rem; }
 .account-content #recent-orders>p a{ color:#2f6b3c; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
-.customer-complaint-help{ margin:-4px 0 18px; color:#6e7e70; font-size:.86rem; line-height:1.55; }
-.customer-complaint-form .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.customer-complaint-form .field label{ display:block; margin-bottom:7px; color:#465d49; font-size:.82rem; font-weight:600; }
-.customer-complaint-form .field input,.customer-complaint-form .field select,.customer-complaint-form .field textarea{ width:100%; min-height:43px; padding:10px 12px; border:1px solid #d5dfd0; border-radius:8px; background:#fbfcf8; color:#173c26; font:inherit; }
-.customer-complaint-form .field textarea{ resize:vertical; }
-.customer-complaint-note{ min-height:1.3em; margin:0 0 10px; color:#2f6b3c; font-size:.82rem; }
-.customer-complaint-note.is-error{ color:#a43c34; }
-.customer-complaint-history{ margin-top:22px; }
-.customer-complaint-history h3{ margin:0 0 10px; color:#294733; font-size:.95rem; }
-.customer-complaint-history-empty{ color:#788679; font-size:.85rem; }
-.customer-complaint-item{ margin-top:10px; padding:13px 14px; border:1px solid #e1e9dd; border-radius:9px; background:#fbfdf9; }
-.customer-complaint-item>div:first-child{ display:flex; justify-content:space-between; gap:12px; color:#35523a; font-size:.84rem; }
-.customer-complaint-item>div:first-child span{ color:#788679; text-align:right; font-size:.75rem; }
-.customer-complaint-item>p{ margin:8px 0 0; color:#58695a; font-size:.84rem; line-height:1.5; }
-.customer-complaint-responses{ margin-top:10px; padding:8px 11px; border-left:3px solid #78a86b; background:#f2f7ee; }
-.customer-complaint-responses p{ margin:4px 0; color:#49634c; font-size:.8rem; line-height:1.5; }
-@media(max-width:560px){ .customer-complaint-form .field-row{ grid-template-columns:1fr; gap:0; }.customer-complaint-item>div:first-child{ flex-direction:column; }.customer-complaint-item>div:first-child span{ text-align:left; } }
 @media(max-width:760px){
   .account-main{ padding:28px 0 52px; }
   .account-layout{ grid-template-columns:1fr; gap:18px; }
@@ -295,6 +278,12 @@ body.auth-page::before{ content:""; position:fixed; z-index:-1; inset:0; backgro
 .auth-panel .field input{ width:100%; min-height:47px; padding:11px 13px; border:1px solid #d5dfd0; border-radius:8px; background:#fbfcf8; color:#173c26; font:inherit; }
 .auth-panel .field input:focus{ outline:3px solid rgba(47,107,60,.13); border-color:#2f6b3c; }
 .auth-panel .field input::placeholder{ color:#9ba69c; }
+.password-input-wrap{ position:relative; }
+.auth-panel .password-input-wrap input{ padding-right:72px; }
+.password-visibility-toggle{ position:absolute; top:50%; right:10px; display:grid; width:36px; height:36px; place-items:center; transform:translateY(-50%); border-radius:6px; color:#2f6b3c; }
+.password-visibility-toggle svg{ width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.password-visibility-toggle:hover{ background:#edf4e9; }
+.password-visibility-toggle:focus-visible{ outline:3px solid rgba(47,107,60,.2); outline-offset:2px; }
 .auth-panel #login-form button[type=submit],.auth-panel #sadmin-login-form button[type=submit]{ min-height:48px; margin-top:5px; border:0; border-radius:8px; background:#2f6b3c; color:#fff; font-weight:700; box-shadow:0 8px 18px rgba(47,107,60,.18); }
 .auth-panel #login-form button[type=submit]:hover,.auth-panel #sadmin-login-form button[type=submit]:hover{ background:#1e4a28; transform:translateY(-1px); }
 .auth-panel .auth-foot{ margin-top:18px; color:#738074; font-size:.8rem; }

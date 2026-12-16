@@ -4,14 +4,17 @@
 
 import { KEYS, getItem, setItem, removeItem, getUsers, saveUsers, getFarms, saveFarms } from "./storage.js";
 
+/** Lấy tài khoản đang đăng nhập. */
 export function getCurrentUser(){
   return getItem(KEYS.CURRENT_USER, null);
 }
 
+/** Kiểm tra trạng thái đăng nhập. */
 export function isLoggedIn(){
   return getCurrentUser() !== null;
 }
 
+/** Xác thực thông tin đăng nhập và lưu phiên người dùng. */
 export function login(email, password){
   const user = getUsers().find(u => u.email === email && u.password === password);
   if(!user) return { ok: false, message: "Sai email hoặc mật khẩu." };
@@ -20,10 +23,12 @@ export function login(email, password){
   return { ok: true, user: safeUser };
 }
 
+/** Xóa phiên đăng nhập hiện tại. */
 export function logout(){
   removeItem(KEYS.CURRENT_USER);
 }
 
+/** Đăng ký tài khoản khách hàng mới. */
 export function registerCustomer({ name, email, password, phone, address }){
   const users = getUsers();
   if(users.some(u => u.email === email)){
@@ -37,6 +42,7 @@ export function registerCustomer({ name, email, password, phone, address }){
   return { ok: true, user: newUser };
 }
 
+/** Đăng ký nhà vườn và tài khoản chủ nhà vườn. */
 export function registerFarm({ name, email, password, phone, address, description }){
   const users = getUsers();
   if(users.some(u => u.email === email)){

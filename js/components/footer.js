@@ -2,6 +2,7 @@
 // Footer dùng chung cho mọi trang.
 
 
+/** Tạo phần chân trang. */
 export function renderFooter(basePath = ""){
   const root = document.getElementById("site-footer");
   if(!root) return;
