@@ -43,6 +43,7 @@ export function removeItem(key){
 
 /** Nạp dữ liệu mẫu vào localStorage nếu chưa có (chạy 1 lần khi mở site). */
 export function initStorage(){
+  localStorage.removeItem("nsv_sadmin_complaints");
   const storedProducts = getItem(KEYS.PRODUCTS, null);
   if(storedProducts === null){
     setItem(KEYS.PRODUCTS, PRODUCTS);

@@ -17,7 +17,7 @@ export const SEED_USERS = [
   },
   {
     id: 3, type: "farm", farmId: 3,
-    name: "HTX Nông nghiệp Hữu cơ Đà Lạt", email: "khachhang@demo.vn", password: "123456",
+    name: "HTX Nông nghiệp Hữu cơ Đà Lạt", email: "htx.dalat@demo.vn", password: "123456",
     phone: "0263 xxx xxx", address: "Phường 7, TP. Đà Lạt, tỉnh Lâm Đồng",
     description: "Chuyên rau củ hữu cơ trồng trong nhà kính, đạt chứng nhận hữu cơ và OCOP 4 sao.",
   },
@@ -25,7 +25,7 @@ export const SEED_USERS = [
     // Tài khoản Quản trị hệ thống (Super Admin) — quản lý toàn bộ gian hàng/HTX trên sàn.
     // Đăng nhập tại sadmin/dang-nhap.html (khác với đăng nhập nhà vườn/khách hàng).
     id: 100, type: "admin",
-    name: "Quản trị hệ thống", email: "admin@nongsanviet.vn", password: "admin@nongsanviet.vn",
+    name: "Quản trị hệ thống", email: "admin@nongsanviet.vn", password: "admin123",
     phone: "", address: "",
   },
 ];
